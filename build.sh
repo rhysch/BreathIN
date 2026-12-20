@@ -1,4 +1,5 @@
 #!/bin/sh
+# Build the standalone BreathIN planner with the matching Go runtime.
 set -eu
 mkdir -p dist
 GOOS=js GOARCH=wasm go build -buildvcs=false -ldflags="-s -w" -o dist/core.wasm ./cmd/browser

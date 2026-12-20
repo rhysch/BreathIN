@@ -8,6 +8,16 @@ import (
 	"testing"
 )
 
+func TestBreathINBrand(t *testing.T) {
+	for _, path := range []string{"/", "/app.js"} {
+		w := httptest.NewRecorder()
+		handler().ServeHTTP(w, httptest.NewRequest("GET", path, nil))
+		if !strings.Contains(w.Body.String(), "BreathIN") {
+			t.Errorf("%s missing BreathIN branding", path)
+		}
+	}
+}
+
 func TestHTTP(t *testing.T) {
 	h := handler()
 	for _, p := range []string{"/", "/app.js"} {

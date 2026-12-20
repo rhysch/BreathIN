@@ -1,4 +1,4 @@
-// Package planner minimizes outdoor concentration-time for a single day in IST.
+// Package planner powers BreathIN. It minimizes outdoor concentration-time for a single day in IST.
 package planner
 
 import "errors"

@@ -6,6 +6,7 @@ import (
 	"testing"
 )
 
+// Verify BreathIN recommendations against exhaustive search on small schedules.
 func TestCompare(t *testing.T) {
 	rng := rand.New(rand.NewSource(7))
 	for k := 0; k < 200; k++ {

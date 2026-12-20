@@ -1,3 +1,4 @@
+# BreathIN serves the embedded web directory in Lambda.
 dist/
 .aws-sam/
 .git/

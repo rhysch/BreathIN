@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local-only Lambda integration test. No AWS deployment or account required.
+# Local BreathIN Lambda integration test. No AWS deployment or account required.
 set -euo pipefail
 cd "$(dirname "$0")"
 docker version --format 'Docker server {{.Server.Version}}'
@@ -32,5 +32,5 @@ except (ValueError,KeyError,TypeError,AttributeError):
     sys.exit('Invalid Lambda response. See the output above.')
 if not isinstance(body,dict) or body.get('Before')!=50 or body.get('After')!=10:
     sys.exit('Unexpected planner response')
-print('PASS: local AWS SAM + Lambda Web Adapter + Go planner (sample exposure 50 -> 10)')
+print('PASS: BreathIN local AWS SAM + Lambda Web Adapter + Go planner (sample exposure 50 -> 10)')
 PY

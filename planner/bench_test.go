@@ -2,6 +2,7 @@ package planner
 
 import "testing"
 
+// Measure BreathIN planning costs for sparse, busy and fully booked days.
 func BenchmarkFlexible(b *testing.B) {
 	for _, n := range []int{3, 24, 48} {
 		b.Run(map[int]string{3: "small", 24: "busy", 48: "full"}[n], func(b *testing.B) {
