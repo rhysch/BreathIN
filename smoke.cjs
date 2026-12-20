@@ -22,7 +22,8 @@ async function test(){
  assert.equal(nodes.result.textContent,'5 PM')
  assert.match(nodes.why.textContent,/6 PM/)
  assert.match(nodes.delta.textContent,/28.1%/)
- assert.match(nodes.reason.textContent,/89 to 64/)
+ assert.equal(nodes.before.textContent,'89')
+ assert.equal(nodes.after.textContent,'64')
  assert.equal(nodes.calendar.hidden,true)
  assert.equal(nodes.multi.hidden,true)
  const input=nodes.list.rows[0].parts[0]
@@ -35,6 +36,8 @@ async function test(){
  const tick=()=>new Promise(resolve=>setTimeout(resolve,10))
  nodes.add.onclick();await tick()
  assert.equal(nodes.multi.hidden,false)
+ assert.equal(nodes.before.textContent,'93')
+ assert.equal(nodes.after.textContent,'76.33')
  assert.equal(nodes.list.rows.length,2)
  nodes.all.checked=true;nodes.all.onchange()
  const lock=nodes.list.rows[1].parts[3]
@@ -51,6 +54,9 @@ async function test(){
  await new Promise(r=>setTimeout(r,10))
  assert.match(nodes.score.textContent,/20.0 µg/)
  assert.equal(nodes.calendar.hidden,false)
+ assert.equal(nodes.delta.textContent,'0%')
+ assert.equal(nodes.before.textContent,'20')
+ assert.equal(nodes.after.textContent,'20')
  let saved
  globalThis.URL.createObjectURL=b=>{saved=b;return 'blob:mock'}
  Element.prototype.click=()=>{}

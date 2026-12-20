@@ -39,7 +39,8 @@ async function draw(){
  $('compare').setAttribute('aria-busy','true')
  $('retry').hidden=true
  $('result').textContent='Checking…'
- for(const id of ['why','delta','reason','score','chart'])$(id).textContent=''
+ $('impact').hidden=true
+ for(const id of ['why','delta','score','chart'])$(id).textContent=''
  try{
  const result=await solve(pending.signal)
  if(request!==version)return
@@ -79,14 +80,23 @@ function explain(){
  if(!plans.length)return
  const plan=plans[choice]
  const moved=items.flatMap((a,i)=>a.start===plan.Starts[i]?[]:[{...a,to:plan.Starts[i]}])
- $('reason').textContent=''
  const title=a=>a.name.trim()||'Outdoor activity'
  const percent=plan.Before?100*(1-plan.After/plan.Before):0
  const reduction=percent<0.05?'Under 0.1%':percent.toFixed(1)+'%'
+ // Weight both averages by time outside so they describe the same schedule as the percentage.
+ const hours=items.reduce((total,a)=>total+a.len/2,0)
+ const single=items.length===1
+ $('impact').hidden=false
+ $('impact').setAttribute('data-same',String(!moved.length))
+ $('delta').textContent=moved.length?reduction:'0%'
+ $('exposure').textContent=moved.length?'less estimated pollution exposure':'change in estimated pollution exposure'
+ $('usual').textContent=single?'Usual · '+clock(items[0].start):'Usual schedule'
+ $('suggested').textContent=single?'Plan · '+clock(plan.Starts[0]):'Suggested schedule'
+ $('before').textContent=String(Number((plan.Before/hours).toFixed(2)))
+ $('after').textContent=String(Number((plan.After/hours).toFixed(2)))
  if(!moved.length){
   $('result').textContent=items.length===1?clock(items[0].start):'Keep your times'
   $('why').textContent=items.every(a=>a.lock)?'All start times are fixed. Uncheck a fixed time to try alternatives.':'We found no lower pollution exposure within your time limit.'
-  $('delta').textContent=items.length===1?title(items[0])+' · '+duration(items[0].len):'Your schedule stays the same.'
   return
  }
  const a=moved[0]
@@ -94,12 +104,7 @@ function explain(){
  $('why').textContent=moved.length===1?
   title(a)+' · '+duration(a.len)+'\nStart at '+clock(a.to)+' instead of '+clock(a.start)+'.':
   moved.map(m=>title(m)+'   '+clock(m.start)+' → '+clock(m.to)).join('\n')
- if(moved.length===1){
-  const mean=start=>Array.from({length:a.len},(_,i)=>air[Math.floor((start+i)/2)]).reduce((u,v)=>u+v,0)/a.len
-  const fmt=start=>Number(mean(start).toFixed(2))
-  if(fmt(a.start)>fmt(a.to))$('reason').textContent='Average fine particle levels fall from '+fmt(a.start)+' to '+fmt(a.to)+' µg/m³ during '+(items.length===1?'this activity':title(a))+'.'
- }
- $('delta').textContent=reduction+' less estimated pollution exposure '+(items.length>1?'across your outdoor plans.':'during this activity.')
+
 }
 function render(){
  $('list').replaceChildren()

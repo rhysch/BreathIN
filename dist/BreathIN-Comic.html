@@ -39,8 +39,21 @@ section,details{background:#13121d;border:1px solid var(--edge);border-radius:20
 #context{position:relative;font-size:14px;font-weight:700;color:var(--lav);max-width:64%;margin:0 0 20px}
 #result{font-size:clamp(34px,3.8vw,49px);line-height:1.1;letter-spacing:-.04em;color:var(--aqua);max-width:70%;position:relative}
 #why{position:relative;font-size:18px;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;line-height:1.6}
-#delta{padding:16px 0;margin:17px 0 7px;border-top:1px solid #ffffff29}
-#exportInfo{font-size:14px}#reason{font-size:15px;margin:0 0 16px}#reason:empty{display:none}#delta{color:var(--ink);font-weight:600}#why{color:var(--soft)}
+#exportInfo{font-size:14px}
+#why{color:var(--soft)}
+#impact{margin:18px 0;padding:16px;background:#100e20;border:1px solid #49405f;border-radius:15px}
+.gain{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.35;font-weight:600}
+#delta{font-size:clamp(26px,3.3vw,38px);letter-spacing:-.04em;color:var(--aqua);line-height:1.1}
+#impact[data-same=true] #delta{color:var(--soft)}
+#impact h3{font-size:14px;margin:14px 0 8px;padding-top:13px;border-top:1px solid var(--edge);font-weight:600}
+#impact small{font-weight:400;color:var(--soft);white-space:nowrap}
+.levels{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.levels span{font-size:13px;color:var(--soft)}
+.levels strong{font-size:26px;line-height:1.25;color:var(--lav);display:block;overflow-wrap:anywhere}
+.levels span:last-child{text-align:right}
+.levels span:last-child strong{color:var(--aqua)}
+.levels i{color:var(--soft);font:24px system-ui}
+@media(max-width:420px){#impact{padding:12px}.gain{font-size:14px;flex-wrap:wrap;gap:6px 10px}.levels{gap:4px}.levels strong{font-size:22px}}
 label{display:block;color:var(--soft);font-size:14px;font-weight:550}
 .item{padding:17px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-bottom:1px solid var(--edge)}
 .item label{min-width:0}
@@ -97,7 +110,11 @@ section,details{padding:18px}
 <path d="M89 96H17M101 117H59M388 85H440M371 108H407" stroke="#fff"/>
 </g></svg>
 <p id="context"></p>
-<div aria-live="polite"><h2 id="result"></h2><p id="why"></p><p id="delta"></p><p id="reason"></p></div>
+<div aria-live="polite"><h2 id="result"></h2><p id="why"></p><div id="impact" hidden>
+<div class="gain"><strong id="delta"></strong><span id="exposure"></span></div>
+<h3>Average fine particles <small>PM2.5 · µg/m³</small></h3>
+<div class="levels"><span><span id="usual"></span><strong id="before"></strong></span><i aria-hidden="true">→</i><span><span id="suggested"></span><strong id="after"></strong></span></div>
+</div></div>
 <button id="calendar" disabled>Save to calendar</button>
 <button id="retry" hidden>Try again</button><p id="exportInfo"></p>
 </section></div>
@@ -731,7 +748,8 @@ async function draw(){
  $('compare').setAttribute('aria-busy','true')
  $('retry').hidden=true
  $('result').textContent='Checking…'
- for(const id of ['why','delta','reason','score','chart'])$(id).textContent=''
+ $('impact').hidden=true
+ for(const id of ['why','delta','score','chart'])$(id).textContent=''
  try{
  const result=await solve(pending.signal)
  if(request!==version)return
@@ -771,14 +789,23 @@ function explain(){
  if(!plans.length)return
  const plan=plans[choice]
  const moved=items.flatMap((a,i)=>a.start===plan.Starts[i]?[]:[{...a,to:plan.Starts[i]}])
- $('reason').textContent=''
  const title=a=>a.name.trim()||'Outdoor activity'
  const percent=plan.Before?100*(1-plan.After/plan.Before):0
  const reduction=percent<0.05?'Under 0.1%':percent.toFixed(1)+'%'
+ // Weight both averages by time outside so they describe the same schedule as the percentage.
+ const hours=items.reduce((total,a)=>total+a.len/2,0)
+ const single=items.length===1
+ $('impact').hidden=false
+ $('impact').setAttribute('data-same',String(!moved.length))
+ $('delta').textContent=moved.length?reduction:'0%'
+ $('exposure').textContent=moved.length?'less estimated pollution exposure':'change in estimated pollution exposure'
+ $('usual').textContent=single?'Usual · '+clock(items[0].start):'Usual schedule'
+ $('suggested').textContent=single?'Plan · '+clock(plan.Starts[0]):'Suggested schedule'
+ $('before').textContent=String(Number((plan.Before/hours).toFixed(2)))
+ $('after').textContent=String(Number((plan.After/hours).toFixed(2)))
  if(!moved.length){
   $('result').textContent=items.length===1?clock(items[0].start):'Keep your times'
   $('why').textContent=items.every(a=>a.lock)?'All start times are fixed. Uncheck a fixed time to try alternatives.':'We found no lower pollution exposure within your time limit.'
-  $('delta').textContent=items.length===1?title(items[0])+' · '+duration(items[0].len):'Your schedule stays the same.'
   return
  }
  const a=moved[0]
@@ -786,12 +813,7 @@ function explain(){
  $('why').textContent=moved.length===1?
   title(a)+' · '+duration(a.len)+'\nStart at '+clock(a.to)+' instead of '+clock(a.start)+'.':
   moved.map(m=>title(m)+'   '+clock(m.start)+' → '+clock(m.to)).join('\n')
- if(moved.length===1){
-  const mean=start=>Array.from({length:a.len},(_,i)=>air[Math.floor((start+i)/2)]).reduce((u,v)=>u+v,0)/a.len
-  const fmt=start=>Number(mean(start).toFixed(2))
-  if(fmt(a.start)>fmt(a.to))$('reason').textContent='Average fine particle levels fall from '+fmt(a.start)+' to '+fmt(a.to)+' µg/m³ during '+(items.length===1?'this activity':title(a))+'.'
- }
- $('delta').textContent=reduction+' less estimated pollution exposure '+(items.length>1?'across your outdoor plans.':'during this activity.')
+
 }
 function render(){
  $('list').replaceChildren()
