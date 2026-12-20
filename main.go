@@ -1,7 +1,7 @@
 package main
 
 import (
-	"breathetwin/planner"
+	"breathin/planner"
 	"embed"
 	"encoding/json"
 	"io"
@@ -61,6 +61,6 @@ func listenAddress() string {
 }
 func main() {
 	addr := listenAddress()
-	log.Println("BreatheTwin", addr)
+	log.Println("BreathIN", addr)
 	log.Fatal((&http.Server{Addr: addr, Handler: handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second}).ListenAndServe())
 }

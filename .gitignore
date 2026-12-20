@@ -1,5 +1,5 @@
 dist/*
-!dist/BreatheTwin-Comic.html
+!dist/BreathIN-Comic.html
 .aws-sam/
 .env*
-breathetwin
+breathin

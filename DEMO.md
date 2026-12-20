@@ -1,6 +1,6 @@
 # Practice at Six
 
-[Watch the 91-second animated walkthrough](demo/BreatheTwin-Short-Film.mp4). To see the Comic Edition run the example, download the repository, extract it and open [Play-Live-Demo.html](demo/Play-Live-Demo.html) beside the MP4. Click **Play the live demo**. The walkthrough uses fictional data and generates the calendar in memory.
+[Watch the 91-second animated walkthrough](demo/BreathIN-Short-Film.mp4). To see the Comic Edition run the example, download the repository, extract it and open [Play-Live-Demo.html](demo/Play-Live-Demo.html) beside the MP4. Click **Play the live demo**. The walkthrough uses fictional data and generates the calendar in memory.
 
 ## AWS integration
 

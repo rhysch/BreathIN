@@ -6,7 +6,7 @@ Resources:
     Metadata:
       DockerContext: .
       Dockerfile: Dockerfile
-      DockerTag: breathetwin
+      DockerTag: breathin
     Properties:
       PackageType: Image
       Architectures: [x86_64]

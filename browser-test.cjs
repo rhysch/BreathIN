@@ -32,7 +32,7 @@ async function test(){
  const {targetId}=await call('Target.createTarget',{url:'about:blank'})
  sessionId=(await call('Target.attachToTarget',{targetId,flatten:true})).sessionId
  await call('Runtime.enable')
- await call('Page.navigate',{url:require('node:url').pathToFileURL(require('node:path').resolve('dist/BreatheTwin.html')).href})
+ await call('Page.navigate',{url:require('node:url').pathToFileURL(require('node:path').resolve('dist/BreathIN.html')).href})
  await wait("document.querySelector('#one')?.textContent.includes('14.1%')")
  for(const width of [1440,390,320]){
  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600})

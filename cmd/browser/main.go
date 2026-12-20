@@ -3,7 +3,7 @@
 package main
 
 import (
-	"breathetwin/planner"
+	"breathin/planner"
 	"encoding/json"
 	"syscall/js"
 )

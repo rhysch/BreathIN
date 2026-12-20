@@ -23,6 +23,6 @@ async function start(){
 start().catch(()=>document.getElementById('notice').textContent='Could not start Go. Open this file in a current browser with WebAssembly enabled.')
 """
 page=(Path('web/index.html').read_text().replace('<script src="app.js"></script>','<script>'+js+'</script>')+'<!--'+Path('dist/GO-LICENSE').read_text()+'-->')
-for name in ['BreatheTwin.html','BreatheTwin-Comic.html']:
+for name in ['BreathIN.html','BreathIN-Comic.html']:
  Path('dist',name).write_text(page)
 PY

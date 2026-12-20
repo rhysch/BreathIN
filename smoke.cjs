@@ -12,7 +12,7 @@ const nodes={window:{value:2}}
 globalThis.document={getElementById:id=>nodes[id]??=new Element(),createElement:()=>new Element()}
 globalThis.localStorage={getItem(){return "[]"},setItem(){}}
 globalThis.Option=class{constructor(name,value){this.value=value}}
-const html=require('node:fs').readFileSync('dist/BreatheTwin.html','utf8')
+const html=require('node:fs').readFileSync('dist/BreathIN.html','utf8')
 eval(html.split('<script>')[1].split('</script>')[0])
 async function test(){
  for(let i=0;i<100&&!nodes.all?.innerHTML;i++)await new Promise(r=>setTimeout(r,30))

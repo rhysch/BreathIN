@@ -179,10 +179,10 @@ function calendar(day,stamp){
  const utc=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
  const slot=n=>utc(new Date(Date.parse(day+'T00:00:00+05:30')+n*1800000))
  const escape=s=>s.replace(/[\r\n]/g,' ').replace(/[\\,;]/g,'\\$&')
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BreatheTwin//Planner//EN']
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BreathIN//Planner//EN']
  items.forEach((a,i)=>{
  const start=plans[choice].Starts[i]
- lines.push('BEGIN:VEVENT','UID:'+day+'-'+i+'@breathetwin.local','DTSTAMP:'+utc(stamp),
+ lines.push('BEGIN:VEVENT','UID:'+day+'-'+i+'@breathin.local','DTSTAMP:'+utc(stamp),
  'DTSTART:'+slot(start),'DTEND:'+slot(start+a.len),
  'SUMMARY:'+(air===sample?'[Sample] ':'')+escape(a.name),'END:VEVENT')
  })
@@ -201,6 +201,6 @@ $('calendar').onclick=()=>{
  if(!plans.length)return
  const url=URL.createObjectURL(new Blob([calendar(planDay,new Date())],{type:'text/calendar'}))
  const a=document.createElement('a')
- a.href=url;a.download='BreatheTwin-'+planDay+'.ics';a.click()
+ a.href=url;a.download='BreathIN-'+planDay+'.ics';a.click()
  setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
