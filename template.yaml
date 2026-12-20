@@ -1,0 +1,19 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  Planner:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: .
+      Dockerfile: Dockerfile
+      DockerTag: breathetwin
+    Properties:
+      PackageType: Image
+      Architectures: [x86_64]
+      MemorySize: 256
+      Timeout: 15
+      FunctionUrlConfig:
+        AuthType: NONE
+Outputs:
+  DemoURL:
+    Value: !GetAtt PlannerUrl.FunctionUrl

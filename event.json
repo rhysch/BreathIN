@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "routeKey": "$default",
+  "rawPath": "/plan",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json",
+    "host": "localhost"
+  },
+  "requestContext": {
+    "domainName": "localhost",
+    "http": {
+      "method": "POST",
+      "path": "/plan",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "127.0.0.1",
+      "userAgent": "sam"
+    },
+    "requestId": "demo",
+    "stage": "$default",
+    "timeEpoch": 1797609600000
+  },
+  "body": "{\"Air\": [10, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50], \"Items\": [{\"start\": 2, \"len\": 2}], \"Window\": 2, \"Budget\": 1}",
+  "isBase64Encoded": false
+}

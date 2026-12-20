@@ -1,0 +1,5 @@
+dist/*
+!dist/BreatheTwin-Comic.html
+.aws-sam/
+.env*
+breathetwin
