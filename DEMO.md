@@ -1,8 +1,19 @@
-# Practice at Six
+# BreathIN · When should I go outside?
 
-The film and interactive replay show the original three-plan interface. [See the current planner](demo/Planner.png) for the simplified version.
+[Watch the film](demo/BreathIN-Short-Film.mp4) · [Download timed captions](demo/BreathIN.srt)
 
-[Watch the 91-second animated walkthrough](demo/BreathIN-Short-Film.mp4). To see the Comic Edition run the example, download the repository, extract it and open [Play-Live-Demo.html](demo/Play-Live-Demo.html) beside the MP4. Click **Play the live demo**. The walkthrough uses fictional data and generates the calendar in memory.
+To watch offline, extract the repository ZIP and open [Play-Live-Demo.html](demo/Play-Live-Demo.html). The player links directly to the working planner.
+
+| Time | What to look for |
+| --- | --- |
+| 0:00 | A runner in Delhi wants to compare 5 PM and 6 PM. |
+| 0:10 | In the offline example, edit the activity and change the time limit. |
+| 0:34 | Open the chart to see how the selected hour compares. |
+| 0:42 | Load the Delhi forecast. Compare 153.7 and 125.3 µg/m³ for the same one-hour run. |
+| 0:59 | Export the suggested 5 PM event as an ICS file. |
+| 1:08 | See the local AWS SAM test replay. |
+
+The film uses Chrome captures of the app with an animated pointer, captions and original music. The first example uses fictional data. The second uses the Open-Meteo forecast retrieved on 20 December 2026 for the following day. The AWS example below is a separate test.
 
 ## AWS integration
 

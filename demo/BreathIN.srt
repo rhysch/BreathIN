@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:04,500
+Delhi in winter. An hour to run.
+
+2
+00:00:04,500 --> 00:00:10,000
+Would moving the run from 6 PM to 5 PM make a difference?
+
+3
+00:00:10,000 --> 00:00:14,000
+BreathIN checks when the air may be cleaner for the same activity.
+
+4
+00:00:14,000 --> 00:00:19,500
+Start with the sample day. Enter your activity, start time and duration.
+
+5
+00:00:19,500 --> 00:00:23,000
+My run normally starts at 6 PM and lasts an hour.
+
+6
+00:00:23,000 --> 00:00:28,800
+With only 30 minutes to spare, the suggested start is 5:30 PM.
+
+7
+00:00:28,800 --> 00:00:33,800
+Give it a full hour and the sample recommendation moves to 5 PM.
+
+8
+00:00:33,800 --> 00:00:39,300
+Cyan marks the suggested hour. Shorter bars mean less fine particle pollution.
+
+9
+00:00:39,300 --> 00:00:43,000
+Now let’s check the actual forecast for Delhi.
+
+10
+00:00:43,000 --> 00:00:48,000
+On December 21, the forecast favors 5 PM for this one-hour run.
+
+11
+00:00:48,000 --> 00:00:52,000
+Estimated exposure is 18.5% lower than at 6 PM.
+
+12
+00:00:52,000 --> 00:00:57,000
+Average PM2.5 falls from 153.7 to 125.3 micrograms per cubic meter.
+
+13
+00:00:57,000 --> 00:01:02,000
+Save the suggested time as a calendar file.
+
+14
+00:01:02,000 --> 00:01:08,000
+An hour earlier, with the same amount of time to train.
+
+15
+00:01:08,000 --> 00:01:13,000
+The Go planner runs in the browser and behind AWS Lambda Web Adapter.
+
+16
+00:01:13,000 --> 00:01:18,000
+A separate local SAM test returned HTTP 200 and the expected result.
+
+17
+00:01:18,000 --> 00:01:24,000
+The forecast helps compare times. It can’t measure your personal dose.
+
+18
+00:01:24,000 --> 00:01:31,000
+Same run. A better time for it.
+
