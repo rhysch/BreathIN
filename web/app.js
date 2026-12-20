@@ -2,8 +2,7 @@ const $=id=>document.getElementById(id)
 const cities={Delhi:[28.61,77.21],Mumbai:[19.08,72.88],Bengaluru:[12.97,77.59],Kolkata:[22.57,88.36],Pune:[18.52,73.86]}
 for(const c in cities)$('city').add(new Option(c,c))
 const sample=[76,72,68,65,72,84,97,119,134,101,76,54,43,39,36,42,51,64,89,108,116,103,92,84]
-let air=sample,items=saved()||[
-{name:'Morning commute',start:16,len:1},{name:'Lunch walk',start:25,len:1,lock:true},{name:'Evening practice',start:36,len:2}]
+let air=sample,items=saved()||[{name:'Evening walk',start:36,len:2}]
 function saved(){
  try{
  const data=JSON.parse(localStorage.getItem('btGo'))
@@ -18,7 +17,6 @@ function valid(rows){
 }
 let planDay,choice=1,version=0,plans=[]
 const offline=typeof globalThis.goPlan==='function'
-$('engine').textContent=offline?'Go · WebAssembly · Schedule calculated on this device':'Go · HTTP planner · Activity names stay on this device'
 let pending
 async function solve(signal){
  const body=JSON.stringify({Items:items.map(({start,len,lock})=>({start,len,lock:!!lock})),Air:air,Window:+$('window').value})
@@ -27,8 +25,8 @@ async function solve(signal){
  if(!response.ok)throw Error()
  return response.json()
 }
-const cards=['base','one','all']
-cards.forEach((id,i)=>$(id).onclick=()=>{choice=i;show()})
+$('all').onchange=()=>{choice=$('all').checked?2:1;show()}
+$('retry').onclick=()=>draw()
 $('window').onchange=()=>draw()
 async function draw(){
  const request=++version
@@ -39,7 +37,9 @@ async function draw(){
  plans=[]
  $('calendar').disabled=true
  $('compare').setAttribute('aria-busy','true')
- $('why').textContent='Comparing schedules…'
+ $('retry').hidden=true
+ $('result').textContent='Checking…'
+ for(const id of ['why','delta','reason','score','chart'])$(id).textContent=''
  try{
  const result=await solve(pending.signal)
  if(request!==version)return
@@ -49,34 +49,25 @@ async function draw(){
  }catch{
  if(request!==version)return
  plans=[]
- $('why').textContent='Planner unavailable. Use Compare plans to retry.'
- $('score').textContent='—'
- for(const id of ['delta','changes','chart'])$(id).textContent=''
+ $('result').textContent='No result yet'
+ $('why').textContent='We couldn’t compare those times. Please try again.'
+ $('retry').hidden=false
  }finally{
  clearTimeout(timer)
  if(request===version)$('compare').setAttribute('aria-busy','false')
  }
 }
 const time=n=>String(Math.floor(n/2)).padStart(2,'0')+(n%2?':30':':00')
-// Layered contour lines fade from violet to cyan across the exposure panel.
-let wave='<defs><linearGradient id="spectrum"><stop stop-color="#805bff"/><stop offset=".44" stop-color="#cb91ff"/><stop offset=".76" stop-color="#739dff"/><stop offset="1" stop-color="#4efaff"/></linearGradient></defs>'
-for(let j=0;j<40;j++){
- const t=j/39
- wave+='<path stroke="url(#spectrum)" opacity="'+(.78-.56*t)+'" fill="none" d="M0 '+(150+50*t)+' C175 '+(180-240*t)+' 192 '+(-100+330*t)+' 345 '+(96+60*t)+' S508 '+(202-265*t)+' 620 '+(28+126*t)+'"/>'
+const clock=n=>{
+ const h=Math.floor(n/2)%24
+ return (h%12||12)+(n%2?':30':'')+(h<12?' AM':' PM')
 }
-$('wave').innerHTML=wave
+const duration=n=>n%2?n*30+' min':n===2?'1 hour':n/2+' hours'
 function show(){
  if(!plans.length)return
- const plan=plans[choice],value=plan.After,before=plan.Before
+ const plan=plans[choice]
  const schedule=items.map((a,i)=>({...a,start:plan.Starts[i]}))
- const change=p=>before?Math.max(0,100*(1-p.After/before)).toFixed(1):'0.0'
- cards.forEach((id,i)=>{
- const p=plans[i]
- $(id).setAttribute('aria-pressed',String(choice===i))
- $(id).innerHTML=['Original','One change','Flexible'][i]+'<strong>'+p.After.toFixed(1)+'</strong><small>'+(i?change(p)+'% lower':'µg·h/m³')+'</small>'
- })
- $('score').innerHTML=value.toFixed(1)+' <span>µg·h/m³</span>'
- $('delta').textContent=plan.Moved?change(plan)+'% lower · '+plan.Moved+' moved · '+plan.Minutes+' min total shift':'Original routine · '+items.reduce((s,a)=>s+a.len/2,0)+' hours outdoors'
+ $('score').textContent='Estimated outdoor exposure for your plan: '+plan.Before.toFixed(1)+' µg·h/m³. Suggested plan: '+plan.After.toFixed(1)+' µg·h/m³.'
  explain()
  const peak=Math.max(1,...air)
  const occupied=new Set()
@@ -86,65 +77,88 @@ function show(){
 }
 function explain(){
  if(!plans.length)return
- const schedule=items.map((a,i)=>({...a,start:plans[choice].Starts[i]}))
- const avg=a=>Array.from({length:a.len},(_,i)=>air[Math.floor((a.start+i)/2)]).reduce((x,y)=>x+y)/a.len
- const changes=schedule.flatMap((a,i)=>{
- const prev=items[i]
- return a.start===prev.start?[]:[a.name+'   '+time(prev.start)+' → '+time(a.start)+'   ·   average PM2.5 '+avg(prev).toFixed(1)+' → '+avg(a).toFixed(1)+' µg/m³']
- })
- $('changes').textContent=choice===0?'Your unmodified day':choice===1?'At most one activity moves':'All unlocked activities can move'
- $('why').textContent=changes.join('\n')||(choice?'No improvement within these limits. Keep your routine.':'Choose One change or Flexible to compare your options.')
+ const plan=plans[choice]
+ const moved=items.flatMap((a,i)=>a.start===plan.Starts[i]?[]:[{...a,to:plan.Starts[i]}])
+ $('reason').textContent=''
+ const title=a=>a.name.trim()||'Outdoor activity'
+ const percent=plan.Before?100*(1-plan.After/plan.Before):0
+ const reduction=percent<0.05?'Under 0.1%':percent.toFixed(1)+'%'
+ if(!moved.length){
+  $('result').textContent=items.length===1?clock(items[0].start):'Keep your times'
+  $('why').textContent=items.every(a=>a.lock)?'All start times are fixed. Uncheck a fixed time to try alternatives.':'We found no lower pollution exposure within your time limit.'
+  $('delta').textContent=items.length===1?title(items[0])+' · '+duration(items[0].len):'Your schedule stays the same.'
+  return
+ }
+ const a=moved[0]
+ $('result').textContent=moved.length===1?clock(a.to):moved.length+' changes'
+ $('why').textContent=moved.length===1?
+  title(a)+' · '+duration(a.len)+'\nStart at '+clock(a.to)+' instead of '+clock(a.start)+'.':
+  moved.map(m=>title(m)+'   '+clock(m.start)+' → '+clock(m.to)).join('\n')
+ if(moved.length===1){
+  const mean=start=>Array.from({length:a.len},(_,i)=>air[Math.floor((start+i)/2)]).reduce((u,v)=>u+v,0)/a.len
+  const fmt=start=>Number(mean(start).toFixed(2))
+  if(fmt(a.start)>fmt(a.to))$('reason').textContent='Average fine particle levels fall from '+fmt(a.start)+' to '+fmt(a.to)+' µg/m³ during '+(items.length===1?'this activity':title(a))+'.'
+ }
+ $('delta').textContent=reduction+' less estimated pollution exposure '+(items.length>1?'across your outdoor plans.':'during this activity.')
 }
-function render(update=true){
+function render(){
  $('list').replaceChildren()
+ const multiple=items.length>1
+ $('multi').hidden=!multiple
+ if(!multiple){choice=1;$('all').checked=false}
  items.forEach((a,i)=>{
- const el=document.createElement('div');el.className='item'
- el.innerHTML='<input type=text maxlength=45 aria-label="Activity"><select aria-label="Start time"></select><select aria-label="Duration"></select><label><input type=checkbox> Lock</label><button aria-label="Remove activity">×</button>'
- const [name,start,len,label,remove]=el.children
- name.value=a.name;name.oninput=()=>{a.name=name.value;persist();explain()}
- for(let n=0;n<48;n++)start.add(new Option(time(n),n))
- for(let n=1;n<=48;n++)len.add(new Option(n*30+' min',n))
- start.value=a.start;len.value=a.len;label.firstChild.checked=!!a.lock
- start.onchange=len.onchange=label.firstChild.onchange=()=>{
- const next=items.map(x=>x===a?{...a,start:+start.value,len:+len.value,lock:label.firstChild.checked}:x).sort((x,y)=>x.start-y.start)
- if(valid(next)){items=next;$('notice').textContent=''}
- else {
- start.value=a.start;len.value=a.len
- $('formError').textContent='Activities must fit within one day without overlapping.'
- return
+ const el=document.createElement('div')
+ el.className='item'
+ el.innerHTML='<label>Activity<input type="text" maxlength="45" placeholder="e.g. Morning walk"></label><label>Usual start<select></select></label><label>Duration<select></select></label><div class="row"><label><input type="checkbox"> Keep this time fixed</label><button>Remove</button></div>'
+ const [name,start,len,lock,remove]=el.querySelectorAll('input,select,button')
+ el.lastElementChild.hidden=!multiple&&!a.lock
+ remove.hidden=!multiple
+ name.value=a.name
+ name.oninput=()=>{a.name=name.value;persist();explain()}
+ for(let n=0;n<48;n++)start.add(new Option(clock(n),n))
+ for(let n=1;n<=48;n++)len.add(new Option(duration(n),n))
+ start.value=a.start;len.value=a.len;lock.checked=!!a.lock
+ lock.onchange=()=>{a.lock=lock.checked;draw()}
+ start.onchange=len.onchange=()=>{
+  const next=items.map(x=>x===a?{...a,start:+start.value,len:+len.value}:x).sort((x,y)=>x.start-y.start)
+  if(!valid(next)){
+   start.value=a.start;len.value=a.len
+   $('formError').textContent='Choose a time that ends by midnight and doesn’t overlap another activity.'
+   return
+  }
+  items=next;render()
  }
- $('formError').textContent=''
- render()
- }
- remove.disabled=items.length===1
- remove.onclick=()=>{$('formError').textContent='';$('notice').textContent='';items.splice(i,1);render()}
+ remove.onclick=()=>{items.splice(i,1);render()}
  $('list').append(el)
  })
- if(update)draw()
+ $('formError').textContent=''
+ draw()
 }
 $('add').onclick=()=>{
  for(let n=0;n<48;n++){
  const next=[...items,{name:'Outdoor activity',start:(18+n)%48,len:1}].sort((a,b)=>a.start-b.start)
- if(valid(next)){items=next;$('formError').textContent='';$('notice').textContent='';render();return}
+ if(valid(next)){items=next;render();return}
  }
  $('formError').textContent='No free time left.'
 }
-$('plan').onclick=()=>{if(!plans.length)draw();$('compare').scrollIntoView({behavior:'smooth'})}
 const tomorrowIST=()=>new Date(Date.now()+29.5*3600000).toISOString().slice(0,10)
 const forecasts=new Map()
 function cached(){
  const entry=forecasts.get($('city').value)
  return entry&&entry.day===tomorrowIST()&&Date.now()-entry.at<1800000?entry:null
 }
-function mode(values,day){
+function mode(values,day,initial=false){
  air=values
  planDay=day||tomorrowIST()
- document.getElementById("exportInfo").textContent=(day?'Selected plan':'Sample events')+' · '+planDay+' IST'
- $('status').setAttribute('data-live',String(air!==sample))
- $('status').textContent=air===sample?'Illustrative data':'Forecast loaded'
- $('date').textContent=(day||'Fictional winter day · same sample for all cities')+' · India Standard Time'
- $('fetchAir').textContent=day?'Refresh forecast':'Load tomorrow’s forecast'
- draw()
+ const live=air!==sample
+ $('context').textContent=live?$('city').value+' · '+day+' IST':'Sample suggestion'
+ $('exportInfo').textContent=live?'All activities · '+day+' IST':'Choose “Check tomorrow’s air” to use the forecast and save your plan.'
+ $('calendar').hidden=!live
+ $('status').setAttribute('data-live',String(live))
+ $('status').textContent=live?'Forecast loaded':'Sample data'
+ $('date').textContent=live?$('city').value+' · '+day+' IST':'Fictional winter day · All times in IST'
+ $('fetchAir').textContent=live?'Refresh forecast':'Check tomorrow’s air'
+ if(!initial)draw()
 }
 $('city').onchange=()=>{
  $('notice').textContent=''
@@ -171,8 +185,8 @@ $('fetchAir').onclick=async()=>{
  }
  finally{$('fetchAir').disabled=$('city').disabled=false}
 }
-render(false)
-mode(sample)
+mode(sample,null,true)
+render()
 
 // Use UTC timestamps so a calendar app can convert IST without a VTIMEZONE block.
 function calendar(day,stamp){
@@ -198,7 +212,7 @@ function calendar(day,stamp){
  }).join('\r\n')+'\r\n'
 }
 $('calendar').onclick=()=>{
- if(!plans.length)return
+ if(!plans.length||air===sample)return
  const url=URL.createObjectURL(new Blob([calendar(planDay,new Date())],{type:'text/calendar'}))
  const a=document.createElement('a')
  a.href=url;a.download='BreathIN-'+planDay+'.ics';a.click()

@@ -1,5 +1,7 @@
 # Practice at Six
 
+The film and interactive replay show the original three-plan interface. [See the current planner](demo/Planner.png) for the simplified version.
+
 [Watch the 91-second animated walkthrough](demo/BreathIN-Short-Film.mp4). To see the Comic Edition run the example, download the repository, extract it and open [Play-Live-Demo.html](demo/Play-Live-Demo.html) beside the MP4. Click **Play the live demo**. The walkthrough uses fictional data and generates the calendar in memory.
 
 ## AWS integration

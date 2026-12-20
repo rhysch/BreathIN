@@ -1,153 +1,93 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>BreathIN Comic · Outdoor planner</title>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09080f">
+<title>BreathIN · Find a less polluted time outdoors</title>
 <style>
-:root{color-scheme:dark;--panel:#0e0e15;--control:#171720;--line:#2c2b3c;--muted:#b9b9d0;--cyan:#5eeeff;--violet:#c2a5ff}
-
-:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-
-#fetchAir,#plan{background:linear-gradient(110deg,#cdbaff,#ad8aff);color:#16092c;border-color:transparent}
-
-#calendar,#add,.legend,.choices button[aria-pressed=true] small{color:var(--cyan)}
-
-.choices button[aria-pressed=true] strong{color:var(--violet)}
-
-.hero svg{mask-image:linear-gradient(90deg,transparent,#000 50%)}
-
-
-*{box-sizing:border-box}
-body{margin:0;background:#000;color:#f4f6f7;font:15px "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main,nav{max-width:1100px;margin:auto;padding:0 22px}
+:root{color-scheme:dark;--ink:#faf9ff;--soft:#c2bed4;--aqua:#78f4ff;--edge:#383448;--lav:#ccb2ff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#09080f;color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main,nav{width:min(1060px,92%);margin:auto}
 nav,.row,header,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-nav{height:76px;font-size:22px;letter-spacing:-1px}
-nav b{display:flex;gap:9px;align-items:center}
-button,select,input{font:inherit;color:inherit;border:1px solid #57576d;border-radius:10px;background:var(--control);padding:10px;min-width:0}
-button,select{cursor:pointer}
-button:hover{filter:brightness(1.12)}
-button{font-weight:bold;font-size:14px}
-header{margin:22px 0}
+nav{padding:19px 0;border-bottom:1px solid var(--edge)}
+nav b{display:flex;gap:9px;align-items:center;font-size:25px;letter-spacing:-1px}
+nav b span span,.legend{color:var(--aqua)}
+.pill{font-weight:650;font-size:13px;padding:6px 12px;border-radius:22px;background:#362916;color:#ffda92}
+.pill[data-live=true]{background:#123033;color:var(--aqua)}
+header{margin:34px 0 24px}
 h1,h2,p{margin:0}
-h1{font-size:34px;letter-spacing:-1.6px}
-h2{font-size:20px;letter-spacing:-.6px}
-p,small,footer{color:var(--muted);font-size:14px;line-height:1.55}
-p{margin-top:6px}
-section{background:var(--panel);padding:24px;border:1px solid var(--line);border-radius:20px;margin:16px 0}
-.hero{background:radial-gradient(ellipse at 92% 90%,#103449,transparent 49%),linear-gradient(108deg,#110e20,#241543 70%,#131428);color:white;position:relative;overflow:hidden;padding:30px;border:1px solid #483771}
-.hero svg{position:absolute;right:0;top:0;height:100%;width:58%}
-.hero div{position:relative}
-.hero p{color:#d7d4ed}
-.big{font-size:56px;letter-spacing:-3px;margin:10px 0}
-.big span{font-size:17px;letter-spacing:0;color:#c9c3ea}
-.accent{background:#cef98e;color:#133e31;border:none;padding:14px 19px}
-.pill{background:#302510;color:#ffda8d;padding:7px 12px;border-radius:24px;font-size:12px;letter-spacing:0}
-.chart{display:flex;height:140px;gap:4px;align-items:end;margin:18px 0 30px}
-.bar{flex:1;background:#706698;position:relative;border-radius:5px 5px 0 0}
-.bar i{position:absolute;background:var(--cyan);bottom:0;height:100%;width:50%}
-.bar span,.bar em{position:absolute;font:12px Arial;width:100%;text-align:center;top:-17px}
-.bar em{top:calc(100% + 7px)}
-.item{display:grid;grid-template-columns:2fr 1fr 1fr 85px 40px;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.item label{font-size:14px}
-input{accent-color:var(--cyan)}
-.item button{border:none;font-size:20px}
-.bottom{margin-top:18px}
-footer{padding:6px 0 35px}
-a{color:inherit}
-#delta{color:var(--cyan);font-weight:bold}
-summary{cursor:pointer}
-#notice{color:#ffa48a}
- @media(max-width:650px){.item{grid-template-columns:1fr 1fr 40px}
-.item input[type=text]{grid-column:span 2}
-.item label{grid-row:1;grid-column:3;font-size:11px}
-.hero svg{opacity:.13;width:100%}
-.hero{padding:20px}
-section{padding:15px}
+h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;line-height:1.12}
+h1 span{color:var(--lav);white-space:nowrap}
+h2{font-size:21px;letter-spacing:-.025em}
+p{color:var(--soft);margin-top:8px}
+button,select,input{border:1px solid #615b78;background:#1b1927;color:inherit;border-radius:10px;font:inherit;min-width:0;padding:11px 13px}
+button,select,summary{cursor:pointer}
+button{font-size:15px;font-weight:700}
+button:hover{filter:brightness(1.14)}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+#fetchAir{background:var(--lav);color:#1a0d36;border-color:transparent}
+#calendar{background:var(--aqua);color:#091626;border:0}
+#notice,#formError{color:#ffd391}
+#notice:empty,#formError:empty{display:none}
+#notice{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.15fr);gap:22px;align-items:start}
+section,details{background:#13121d;border:1px solid var(--edge);border-radius:20px;padding:26px}
+#compare{position:sticky;top:15px;overflow:hidden;background:radial-gradient(ellipse at top right,#492780,transparent 63%),#1a142d;border-color:#614794}
+.art{position:absolute;top:6px;right:-8px;width:30%;pointer-events:none}
+#context{position:relative;font-size:14px;font-weight:700;color:var(--lav);max-width:64%;margin:0 0 20px}
+#result{font-size:clamp(34px,3.8vw,49px);line-height:1.1;letter-spacing:-.04em;color:var(--aqua);max-width:70%;position:relative}
+#why{position:relative;font-size:18px;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;line-height:1.6}
+#delta{padding:16px 0;margin:17px 0 7px;border-top:1px solid #ffffff29}
+#exportInfo{font-size:14px}#reason{font-size:15px;margin:0 0 16px}#reason:empty{display:none}#delta{color:var(--ink);font-weight:600}#why{color:var(--soft)}
+label{display:block;color:var(--soft);font-size:14px;font-weight:550}
+.item{padding:17px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-bottom:1px solid var(--edge)}
+.item label{min-width:0}
+.item label:first-child,.item .row{grid-column:1/-1}
+.item input[type=text],.item select,#window{margin-top:5px;width:100%;font-size:16px;color:var(--ink)}
+.item input[type=checkbox]{width:17px;height:17px;accent-color:var(--aqua);vertical-align:middle}
+.item button,#add{background:none;border:0;color:var(--lav);padding:4px 0}
+#add{margin:10px 0 16px}
+#multi{margin-top:16px}
+input[type=checkbox]{accent-color:var(--aqua)}
+details{margin:20px 0;padding:18px 24px;font-size:15px;color:var(--soft)}
+summary{color:var(--ink);font-weight:650}
+.chart{display:flex;align-items:end;gap:4px;height:145px;margin:40px 0 34px}
+.bar{flex:1;position:relative;background:#7669a3}
+.bar i{background:var(--aqua);position:absolute;bottom:0;height:100%;width:50%}
+.bar span,.bar em{position:absolute;font:12px system-ui;top:-21px;left:50%;transform:translateX(-50%)}
+.bar em{top:calc(100% + 6px)}
+footer{padding-bottom:20px;font-size:14px;color:var(--soft)}
+a{color:var(--lav)}
+@media(max-width:840px){
+.grid{grid-template-columns:1fr;gap:16px}
+#compare{position:relative;top:auto;grid-row:1}
+.art{max-width:170px}
+header{margin:22px 0 16px;gap:18px}
+section,details{padding:18px}
+.tools{width:100%;gap:8px}.tools>*{flex:1;padding:10px 5px}
 .bar:nth-child(even) span{display:none}
 .chart{gap:2px}
-h1{font-size:29px}
-nav{font-size:19px}
-.big{font-size:44px}
 }
-
-
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-
-.choices button{text-align:left;padding:18px;border-radius:15px;line-height:1.6}
-
-.choices strong{display:block;font-size:26px;letter-spacing:-1px}
-
-.choices button[aria-pressed=true]{background:linear-gradient(125deg,#30204d,#19162b);border-color:var(--violet);box-shadow:0 0 22px #9d69ff1c}
-
-#why{padding:12px 16px;border-left:3px solid var(--cyan);background:#101e29;white-space:pre-line}
-
-#changes{max-width:550px;overflow-wrap:anywhere}
-
-#compare{scroll-margin-top:10px}
-
-@media(max-width:650px){.choices{gap:5px}
-.choices button{font-size:12px;padding:8px}
-.choices strong{font-size:19px}
-.choices small{font-size:11px}
-.bar em{font-size:10px}
-.item label{display:grid}
-.item input[type=checkbox]{margin:auto}
-}
-
-#compare[aria-busy=true] .choices{opacity:.55}
-
-button:disabled{opacity:.5;cursor:wait}
-
-#why{overflow-wrap:anywhere}
-
-
-nav{border-bottom:1px solid #20202e}
-nav b{font-weight:700}
-.metric{color:#ded4ff;letter-spacing:.04em;font-weight:600;font-size:14px}
-.big{font-weight:600;line-height:1.15}
-.pill::before{content:"";display:inline-block;background:currentColor;border-radius:50%;width:7px;height:7px;margin-right:7px;vertical-align:1px}
-.pill[data-live=true]{background:#0d2b33;color:var(--cyan)}
-.choices button{position:relative;border-color:#38364c}
-.choices button:hover{border-color:var(--violet)}
-.choices strong{font-size:clamp(18px,3vw,31px);line-height:1.4}
-.choices button[aria-pressed=true]::after{content:"✓";position:absolute;right:14px;top:14px;width:21px;text-align:center;border-radius:50%;background:var(--violet);color:#130827}
-#why{line-height:1.7;color:#d8f8ff;border-radius:4px 12px 12px 4px}
-.chart{margin-top:30px;background:repeating-linear-gradient(to top,#ffffff0e 0 1px,transparent 1px 35px)}
-.bar i{background:linear-gradient(#91f8ff,#34d8fa);box-shadow:0 0 10px #4deaff21;border-radius:4px 4px 0 0}
-.bar em{color:var(--muted)}
-@media(max-width:650px){
-.choices button[aria-pressed=true]::after{top:-9px;right:-3px;width:17px;line-height:17px}
-.choices{grid-template-columns:repeat(3,minmax(0,1fr))}
-.choices button{padding:12px 5px;text-align:center;font-size:clamp(10px,2.9vw,12px)}
-nav{gap:4px}.pill{padding:6px 8px;font-size:11px}
-main,nav{padding:0 14px}
-}
-
-body{background:#060509}
-h2,.big{font-family:Impact,'Arial Black',system-ui,sans-serif;font-style:italic;font-weight:1000;letter-spacing:-.035em}
-h1,nav b{font-family:"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:normal;color:#fff}
-nav{height:auto;min-height:76px;padding-block:10px}
-nav b{font-size:clamp(20px,3vw,27px);line-height:1.25}
-nav b span span{color:#72f4ff}
-h1 span{color:#d6baff;white-space:nowrap}
-h1{font-size:clamp(29px,3.6vw,44px);line-height:1.2;text-wrap:balance}
-section{border:2px solid #9385b4;border-radius:6px;box-shadow:5px 5px #3e2a63;margin:22px 4px 22px 0;background:#101019}
-.hero{isolation:isolate;background:linear-gradient(110deg,#151128 38%,#6334b1 82%,#9055ec);border:3px solid #eee8ff;box-shadow:5px 5px #a179ff}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(#090518 1.6px,transparent 1.8px) 0 0/7px 7px;mask-image:linear-gradient(90deg,transparent 22%,black)}
-.hero #wave{display:none}
-.hero .art{width:47%;mask-image:none;opacity:1}
-.metric{display:inline-block;background:#6ff6ff;color:#07071c;padding:4px 10px;transform:skew(-8deg);box-shadow:3px 3px #000;font-weight:800;letter-spacing:0}
-.big{font-size:clamp(45px,6vw,70px);text-shadow:3px 4px #6f39cd}
-.big span{font:600 16px system-ui;text-shadow:none}
-button,select,input,.choices button{border-radius:4px}
-#fetchAir,#plan{background:#c29bff;box-shadow:3px 3px #6941ab;border:2px solid #e4d5ff}
-.choices button[aria-pressed=true]{border:2px solid #78edff;box-shadow:3px 3px #58d0e2;background:#211635}
-#why{background:#e9e3ff;color:#170d29;font-weight:650;position:relative;border:0;border-radius:10px;padding:14px 18px}
-#why:before{content:'';position:absolute;top:-10px;left:28px;border:6px solid transparent;border-bottom:6px solid #e9e3ff}
-#compare:has(#one[aria-pressed=true]) #why:before{left:49%}
-#compare:has(#all[aria-pressed=true]) #why:before{left:83%}
-@media(max-width:760px){.hero .art{opacity:.15;width:80%}.hero{padding:18px}.metric{font-size:12px}.big span{font-size:13px}nav b svg{width:29px;height:29px}}
-</style>
+@media(max-width:420px){nav b{font-size:21px}.pill{font-size:11px}.bar:nth-child(3n+2) span{display:none}.item{gap:8px}.item select{padding:10px 4px}.art{width:33%}#result{font-size:30px}}
+</style></head><body>
 <nav><b><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#35215c"/><path d="M7 14H21a4 4 0 1 0-4-4M7 19H26a3 3 0 1 0-3-3M9 24h9a3 3 0 1 1-3 3" stroke="#7df4ff" fill="none" stroke-width="2"/></svg><span>Breath<span>IN</span></span></b><span id="status" class="pill">Illustrative data</span></nav>
-<main><header><div><h1>When should you <span>head out?</span></h1><p id="date"></p></div><div class="tools"><select aria-label="City" id="city"></select><button id="fetchAir">Load tomorrow’s forecast</button></div></header>
-<p id="notice" role="alert"></p>
-<section class="hero"><svg id="wave" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"></svg><svg class="art" aria-hidden="true" viewBox="0 0 450 220">
+<main>
+<header><div><h1>When should I <span>go outside?</span></h1>
+<p>Enter your usual time to see when the air may be cleaner.</p></div>
+<div class="tools"><select aria-label="City" id="city"></select><button id="fetchAir">Check tomorrow’s air</button></div></header>
+<p id="notice" role="status"></p>
+<div class="grid">
+<section><h2>Your outdoor plans</h2>
+<div id="list"></div><p id="formError" role="alert"></p>
+<button id="add">+ Add another activity</button>
+<label>How flexible is your start time?
+<select id="window"><option value="1">30 minutes either way</option><option value="2" selected>1 hour either way</option><option value="4">2 hours either way</option><option value="6">3 hours either way</option></select></label>
+<label id="multi" hidden><input id="all" type="checkbox"> Allow more than one activity to move</label>
+</section>
+<section id="compare">
+<svg class="art" aria-hidden="true" viewBox="0 0 450 220">
 <path fill="#120b22" d="M30 85 179 75 106 8 225 52 228 0 276 42 390 0 339 66 450 40 366 104 450 146 350 143 374 220 294 176 250 220 202 171 83 216 161 144 0 156 170 112Z"/>
 <g transform="rotate(-10 246 100)" stroke="#080612" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <path d="M203 129 162 181 240 160 222 213 321 125Z" fill="#66f3ff"/>
@@ -155,13 +95,20 @@ button,select,input,.choices button{border-radius:4px}
 <path d="M145 104Q152 79 182 83C193 18 279 12 297 78Q347 61 353 109Q323 134 278 117Q220 153 145 104" fill="#fff8ef" stroke="none"/>
 <path d="M202 83l24 10-24 6M282 82l-24 11 24 6M225 112Q243 131 261 112" fill="none"/>
 <path d="M89 96H17M101 117H59M388 85H440M371 108H407" stroke="#fff"/>
-</g></svg><div><span class="metric">Outdoor PM2.5 exposure estimate</span><div class="big" id="score"></div><p id="delta" aria-live="polite"></p><p id="changes"></p></div></section>
-<section id="compare"><div class="row"><h2>How much can you change?</h2><label>Move each activity by <select id="window"><option value="1">±30 min</option><option value="2" selected>±1 hour</option><option value="4">±2 hours</option><option value="6">±3 hours</option></select></label></div>
-<div class="choices"><button id="base">Original</button><button id="one">One change</button><button id="all">Flexible</button></div><p id="why" aria-live="polite"></p><div class="row bottom"><small id="exportInfo"></small><button id="calendar">Save to calendar ↓</button></div></section>
-<section><div class="row"><h2>Hourly PM2.5</h2><small><span class="legend">●</span> Selected schedule &nbsp; · &nbsp; µg/m³</small></div><div class="chart" id="chart"></div><p>Cyan marks your time outside. Taller bars indicate higher particle concentrations.</p></section>
-<section><div class="row"><h2>Outdoor routine</h2><button id="add">＋ Add activity</button></div><p>Lock fixed times. Compare plans above as you edit your original schedule.</p><p id="formError" role="alert" style="color:#ffa48a"></p><div id="list"></div><div class="row bottom"><small>Times in IST · 30-minute steps</small><button id="plan">Compare plans ↑</button></div></section>
-<footer><details><summary>How does the estimate work?</summary>We multiply each hour’s PM2.5 concentration by the time spent outdoors and sum the results. The planner preserves activity order and duration. It excludes indoor exposure, local traffic differences and breathing rate. India uses a regional CAMS model (roughly 45 km grid). Adjacent streets cannot be distinguished. Equal estimates favor fewer changes and then less movement. This is a comparison tool, not a measure of inhaled dose or medical advice. Sample values are fictional. Live mode uses regional forecasts from <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo and CAMS</a>.</details><p id="engine"></p></footer></main>
-<script>// Copyright 2018 The Go Authors. All rights reserved.
+</g></svg>
+<p id="context"></p>
+<div aria-live="polite"><h2 id="result"></h2><p id="why"></p><p id="delta"></p><p id="reason"></p></div>
+<button id="calendar" disabled>Save to calendar</button>
+<button id="retry" hidden>Try again</button><p id="exportInfo"></p>
+</section></div>
+<details><summary>How did we choose this time?</summary>
+<p id="date"></p>
+<div class="chart" id="chart"></div>
+<p><span class="legend">Cyan</span> marks your suggested time outdoors. Shorter bars mean less fine particle pollution (PM2.5, in µg/m³).</p>
+<p>We multiply the pollution level by the time you spend outside and add it up across activities. We check every half hour within your limit, keeping the same duration, order and fixed times.</p>
+<p id="score"></p></details>
+<footer>Forecasts from <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo and CAMS</a> cover a region. Local conditions can differ. A lower estimate doesn’t guarantee safe air.</footer>
+</main><script>// Copyright 2018 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
@@ -747,8 +694,7 @@ async function start(){
 const cities={Delhi:[28.61,77.21],Mumbai:[19.08,72.88],Bengaluru:[12.97,77.59],Kolkata:[22.57,88.36],Pune:[18.52,73.86]}
 for(const c in cities)$('city').add(new Option(c,c))
 const sample=[76,72,68,65,72,84,97,119,134,101,76,54,43,39,36,42,51,64,89,108,116,103,92,84]
-let air=sample,items=saved()||[
-{name:'Morning commute',start:16,len:1},{name:'Lunch walk',start:25,len:1,lock:true},{name:'Evening practice',start:36,len:2}]
+let air=sample,items=saved()||[{name:'Evening walk',start:36,len:2}]
 function saved(){
  try{
  const data=JSON.parse(localStorage.getItem('btGo'))
@@ -763,7 +709,6 @@ function valid(rows){
 }
 let planDay,choice=1,version=0,plans=[]
 const offline=typeof globalThis.goPlan==='function'
-$('engine').textContent=offline?'Go · WebAssembly · Schedule calculated on this device':'Go · HTTP planner · Activity names stay on this device'
 let pending
 async function solve(signal){
  const body=JSON.stringify({Items:items.map(({start,len,lock})=>({start,len,lock:!!lock})),Air:air,Window:+$('window').value})
@@ -772,8 +717,8 @@ async function solve(signal){
  if(!response.ok)throw Error()
  return response.json()
 }
-const cards=['base','one','all']
-cards.forEach((id,i)=>$(id).onclick=()=>{choice=i;show()})
+$('all').onchange=()=>{choice=$('all').checked?2:1;show()}
+$('retry').onclick=()=>draw()
 $('window').onchange=()=>draw()
 async function draw(){
  const request=++version
@@ -784,7 +729,9 @@ async function draw(){
  plans=[]
  $('calendar').disabled=true
  $('compare').setAttribute('aria-busy','true')
- $('why').textContent='Comparing schedules…'
+ $('retry').hidden=true
+ $('result').textContent='Checking…'
+ for(const id of ['why','delta','reason','score','chart'])$(id).textContent=''
  try{
  const result=await solve(pending.signal)
  if(request!==version)return
@@ -794,34 +741,25 @@ async function draw(){
  }catch{
  if(request!==version)return
  plans=[]
- $('why').textContent='Planner unavailable. Use Compare plans to retry.'
- $('score').textContent='—'
- for(const id of ['delta','changes','chart'])$(id).textContent=''
+ $('result').textContent='No result yet'
+ $('why').textContent='We couldn’t compare those times. Please try again.'
+ $('retry').hidden=false
  }finally{
  clearTimeout(timer)
  if(request===version)$('compare').setAttribute('aria-busy','false')
  }
 }
 const time=n=>String(Math.floor(n/2)).padStart(2,'0')+(n%2?':30':':00')
-// Layered contour lines fade from violet to cyan across the exposure panel.
-let wave='<defs><linearGradient id="spectrum"><stop stop-color="#805bff"/><stop offset=".44" stop-color="#cb91ff"/><stop offset=".76" stop-color="#739dff"/><stop offset="1" stop-color="#4efaff"/></linearGradient></defs>'
-for(let j=0;j<40;j++){
- const t=j/39
- wave+='<path stroke="url(#spectrum)" opacity="'+(.78-.56*t)+'" fill="none" d="M0 '+(150+50*t)+' C175 '+(180-240*t)+' 192 '+(-100+330*t)+' 345 '+(96+60*t)+' S508 '+(202-265*t)+' 620 '+(28+126*t)+'"/>'
+const clock=n=>{
+ const h=Math.floor(n/2)%24
+ return (h%12||12)+(n%2?':30':'')+(h<12?' AM':' PM')
 }
-$('wave').innerHTML=wave
+const duration=n=>n%2?n*30+' min':n===2?'1 hour':n/2+' hours'
 function show(){
  if(!plans.length)return
- const plan=plans[choice],value=plan.After,before=plan.Before
+ const plan=plans[choice]
  const schedule=items.map((a,i)=>({...a,start:plan.Starts[i]}))
- const change=p=>before?Math.max(0,100*(1-p.After/before)).toFixed(1):'0.0'
- cards.forEach((id,i)=>{
- const p=plans[i]
- $(id).setAttribute('aria-pressed',String(choice===i))
- $(id).innerHTML=['Original','One change','Flexible'][i]+'<strong>'+p.After.toFixed(1)+'</strong><small>'+(i?change(p)+'% lower':'µg·h/m³')+'</small>'
- })
- $('score').innerHTML=value.toFixed(1)+' <span>µg·h/m³</span>'
- $('delta').textContent=plan.Moved?change(plan)+'% lower · '+plan.Moved+' moved · '+plan.Minutes+' min total shift':'Original routine · '+items.reduce((s,a)=>s+a.len/2,0)+' hours outdoors'
+ $('score').textContent='Estimated outdoor exposure for your plan: '+plan.Before.toFixed(1)+' µg·h/m³. Suggested plan: '+plan.After.toFixed(1)+' µg·h/m³.'
  explain()
  const peak=Math.max(1,...air)
  const occupied=new Set()
@@ -831,65 +769,88 @@ function show(){
 }
 function explain(){
  if(!plans.length)return
- const schedule=items.map((a,i)=>({...a,start:plans[choice].Starts[i]}))
- const avg=a=>Array.from({length:a.len},(_,i)=>air[Math.floor((a.start+i)/2)]).reduce((x,y)=>x+y)/a.len
- const changes=schedule.flatMap((a,i)=>{
- const prev=items[i]
- return a.start===prev.start?[]:[a.name+'   '+time(prev.start)+' → '+time(a.start)+'   ·   average PM2.5 '+avg(prev).toFixed(1)+' → '+avg(a).toFixed(1)+' µg/m³']
- })
- $('changes').textContent=choice===0?'Your unmodified day':choice===1?'At most one activity moves':'All unlocked activities can move'
- $('why').textContent=changes.join('\n')||(choice?'No improvement within these limits. Keep your routine.':'Choose One change or Flexible to compare your options.')
+ const plan=plans[choice]
+ const moved=items.flatMap((a,i)=>a.start===plan.Starts[i]?[]:[{...a,to:plan.Starts[i]}])
+ $('reason').textContent=''
+ const title=a=>a.name.trim()||'Outdoor activity'
+ const percent=plan.Before?100*(1-plan.After/plan.Before):0
+ const reduction=percent<0.05?'Under 0.1%':percent.toFixed(1)+'%'
+ if(!moved.length){
+  $('result').textContent=items.length===1?clock(items[0].start):'Keep your times'
+  $('why').textContent=items.every(a=>a.lock)?'All start times are fixed. Uncheck a fixed time to try alternatives.':'We found no lower pollution exposure within your time limit.'
+  $('delta').textContent=items.length===1?title(items[0])+' · '+duration(items[0].len):'Your schedule stays the same.'
+  return
+ }
+ const a=moved[0]
+ $('result').textContent=moved.length===1?clock(a.to):moved.length+' changes'
+ $('why').textContent=moved.length===1?
+  title(a)+' · '+duration(a.len)+'\nStart at '+clock(a.to)+' instead of '+clock(a.start)+'.':
+  moved.map(m=>title(m)+'   '+clock(m.start)+' → '+clock(m.to)).join('\n')
+ if(moved.length===1){
+  const mean=start=>Array.from({length:a.len},(_,i)=>air[Math.floor((start+i)/2)]).reduce((u,v)=>u+v,0)/a.len
+  const fmt=start=>Number(mean(start).toFixed(2))
+  if(fmt(a.start)>fmt(a.to))$('reason').textContent='Average fine particle levels fall from '+fmt(a.start)+' to '+fmt(a.to)+' µg/m³ during '+(items.length===1?'this activity':title(a))+'.'
+ }
+ $('delta').textContent=reduction+' less estimated pollution exposure '+(items.length>1?'across your outdoor plans.':'during this activity.')
 }
-function render(update=true){
+function render(){
  $('list').replaceChildren()
+ const multiple=items.length>1
+ $('multi').hidden=!multiple
+ if(!multiple){choice=1;$('all').checked=false}
  items.forEach((a,i)=>{
- const el=document.createElement('div');el.className='item'
- el.innerHTML='<input type=text maxlength=45 aria-label="Activity"><select aria-label="Start time"></select><select aria-label="Duration"></select><label><input type=checkbox> Lock</label><button aria-label="Remove activity">×</button>'
- const [name,start,len,label,remove]=el.children
- name.value=a.name;name.oninput=()=>{a.name=name.value;persist();explain()}
- for(let n=0;n<48;n++)start.add(new Option(time(n),n))
- for(let n=1;n<=48;n++)len.add(new Option(n*30+' min',n))
- start.value=a.start;len.value=a.len;label.firstChild.checked=!!a.lock
- start.onchange=len.onchange=label.firstChild.onchange=()=>{
- const next=items.map(x=>x===a?{...a,start:+start.value,len:+len.value,lock:label.firstChild.checked}:x).sort((x,y)=>x.start-y.start)
- if(valid(next)){items=next;$('notice').textContent=''}
- else {
- start.value=a.start;len.value=a.len
- $('formError').textContent='Activities must fit within one day without overlapping.'
- return
+ const el=document.createElement('div')
+ el.className='item'
+ el.innerHTML='<label>Activity<input type="text" maxlength="45" placeholder="e.g. Morning walk"></label><label>Usual start<select></select></label><label>Duration<select></select></label><div class="row"><label><input type="checkbox"> Keep this time fixed</label><button>Remove</button></div>'
+ const [name,start,len,lock,remove]=el.querySelectorAll('input,select,button')
+ el.lastElementChild.hidden=!multiple&&!a.lock
+ remove.hidden=!multiple
+ name.value=a.name
+ name.oninput=()=>{a.name=name.value;persist();explain()}
+ for(let n=0;n<48;n++)start.add(new Option(clock(n),n))
+ for(let n=1;n<=48;n++)len.add(new Option(duration(n),n))
+ start.value=a.start;len.value=a.len;lock.checked=!!a.lock
+ lock.onchange=()=>{a.lock=lock.checked;draw()}
+ start.onchange=len.onchange=()=>{
+  const next=items.map(x=>x===a?{...a,start:+start.value,len:+len.value}:x).sort((x,y)=>x.start-y.start)
+  if(!valid(next)){
+   start.value=a.start;len.value=a.len
+   $('formError').textContent='Choose a time that ends by midnight and doesn’t overlap another activity.'
+   return
+  }
+  items=next;render()
  }
- $('formError').textContent=''
- render()
- }
- remove.disabled=items.length===1
- remove.onclick=()=>{$('formError').textContent='';$('notice').textContent='';items.splice(i,1);render()}
+ remove.onclick=()=>{items.splice(i,1);render()}
  $('list').append(el)
  })
- if(update)draw()
+ $('formError').textContent=''
+ draw()
 }
 $('add').onclick=()=>{
  for(let n=0;n<48;n++){
  const next=[...items,{name:'Outdoor activity',start:(18+n)%48,len:1}].sort((a,b)=>a.start-b.start)
- if(valid(next)){items=next;$('formError').textContent='';$('notice').textContent='';render();return}
+ if(valid(next)){items=next;render();return}
  }
  $('formError').textContent='No free time left.'
 }
-$('plan').onclick=()=>{if(!plans.length)draw();$('compare').scrollIntoView({behavior:'smooth'})}
 const tomorrowIST=()=>new Date(Date.now()+29.5*3600000).toISOString().slice(0,10)
 const forecasts=new Map()
 function cached(){
  const entry=forecasts.get($('city').value)
  return entry&&entry.day===tomorrowIST()&&Date.now()-entry.at<1800000?entry:null
 }
-function mode(values,day){
+function mode(values,day,initial=false){
  air=values
  planDay=day||tomorrowIST()
- document.getElementById("exportInfo").textContent=(day?'Selected plan':'Sample events')+' · '+planDay+' IST'
- $('status').setAttribute('data-live',String(air!==sample))
- $('status').textContent=air===sample?'Illustrative data':'Forecast loaded'
- $('date').textContent=(day||'Fictional winter day · same sample for all cities')+' · India Standard Time'
- $('fetchAir').textContent=day?'Refresh forecast':'Load tomorrow’s forecast'
- draw()
+ const live=air!==sample
+ $('context').textContent=live?$('city').value+' · '+day+' IST':'Sample suggestion'
+ $('exportInfo').textContent=live?'All activities · '+day+' IST':'Choose “Check tomorrow’s air” to use the forecast and save your plan.'
+ $('calendar').hidden=!live
+ $('status').setAttribute('data-live',String(live))
+ $('status').textContent=live?'Forecast loaded':'Sample data'
+ $('date').textContent=live?$('city').value+' · '+day+' IST':'Fictional winter day · All times in IST'
+ $('fetchAir').textContent=live?'Refresh forecast':'Check tomorrow’s air'
+ if(!initial)draw()
 }
 $('city').onchange=()=>{
  $('notice').textContent=''
@@ -916,8 +877,8 @@ $('fetchAir').onclick=async()=>{
  }
  finally{$('fetchAir').disabled=$('city').disabled=false}
 }
-render(false)
-mode(sample)
+mode(sample,null,true)
+render()
 
 // Use UTC timestamps so a calendar app can convert IST without a VTIMEZONE block.
 function calendar(day,stamp){
@@ -943,7 +904,7 @@ function calendar(day,stamp){
  }).join('\r\n')+'\r\n'
 }
 $('calendar').onclick=()=>{
- if(!plans.length)return
+ if(!plans.length||air===sample)return
  const url=URL.createObjectURL(new Blob([calendar(planDay,new Date())],{type:'text/calendar'}))
  const a=document.createElement('a')
  a.href=url;a.download='BreathIN-'+planDay+'.ics';a.click()
@@ -952,7 +913,7 @@ $('calendar').onclick=()=>{
 
 }
 start().catch(()=>document.getElementById('notice').textContent='Could not start Go. Open this file in a current browser with WebAssembly enabled.')
-</script></html>
+</script></body></html>
 <!-- Copyright © 2009 The Go Authors. All rights reserved.
  .
  Redistribution and use in source and binary forms, with or without

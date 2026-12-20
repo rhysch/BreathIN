@@ -33,21 +33,24 @@ async function test(){
  sessionId=(await call('Target.attachToTarget',{targetId,flatten:true})).sessionId
  await call('Runtime.enable')
  await call('Page.navigate',{url:require('node:url').pathToFileURL(require('node:path').resolve('dist/BreathIN.html')).href})
- await wait("document.querySelector('#one')?.textContent.includes('14.1%')")
+ await wait("document.querySelector('#result')?.textContent==='5 PM'")
  for(const width of [1440,390,320]){
  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600})
  const actual=await run('document.documentElement.scrollWidth')
  console.log('viewport',width,'content',actual)
  assert.ok(actual<=width)
+ if(process.env.SHOTS){
+ const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})
+ require('node:fs').writeFileSync('/tmp/breathin-'+width+'.png',Buffer.from(shot.data,'base64'))
  }
- await run("document.querySelector('#all').click()")
- assert.match(await run("document.querySelector('#delta').textContent"),/23.4%/)
- await run("document.querySelectorAll('.item input[type=checkbox]')[2].click()")
- await wait("document.querySelector('#why').textContent.includes('Morning commute')&&!document.querySelector('#why').textContent.includes('Evening practice')")
+ }
+ assert.match(await run("document.querySelector('#delta').textContent"),/28.1%/)
  await run("document.querySelector('#add').click()")
- assert.equal(await run("document.querySelectorAll('.item').length"),4)
+ assert.equal(await run("document.querySelectorAll('.item').length"),2)
+ await run("document.querySelector('#all').click();document.querySelectorAll('.item input[type=checkbox]')[1].click()")
+ await wait("!document.querySelector('#why').textContent.includes('Evening walk')")
  await run("document.querySelector('.item button').click()")
- assert.equal(await run("document.querySelectorAll('.item').length"),3)
+ assert.equal(await run("document.querySelectorAll('.item').length"),1)
  await run("document.querySelector('#fetchAir').click()")
  await wait("!document.querySelector('#fetchAir').disabled")
  console.log('Forecast:',await run("document.querySelector('#status').textContent+' '+document.querySelector('#notice').textContent"))
@@ -56,6 +59,7 @@ async function test(){
  assert.match(await run("document.querySelector('#notice').textContent"),/Forecast unavailable/)
  if(process.env.REQUIRE_LIVE==='1')throw Error('Live forecast unavailable')
  }
+ if(live){await wait("!document.querySelector('#calendar').hidden && !document.querySelector('#calendar').disabled")}
  assert.deepEqual(errors,[])
  console.log('Browser interactions passed')
 }

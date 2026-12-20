@@ -1,18 +1,20 @@
 # BreathIN
 
-**If you could move just one outdoor activity tomorrow, which one would you pick?**
+**When should I go outside tomorrow?** BreathIN checks the air pollution forecast and suggests a time near your usual schedule.
 
-BreathIN compares a daily routine with hourly PM2.5 forecasts. Lock fixed commitments and choose how far other activities can move. Compare your original plan, the best single change and a flexible schedule. Export your choice to a calendar.
+For example, suppose you walk for an hour at 6 PM. On the sample day, moving your walk to **5 PM** lowers your estimated exposure by **28.1%**. Your walk is still an hour long.
 
-[![Watch Practice at Six, the 91-second animated demo](demo/Cover.png)](demo/BreathIN-Short-Film.mp4)
+[Download BreathIN](https://raw.githubusercontent.com/rhysch/BreathIN/main/dist/BreathIN-Comic.html) and open the HTML file in Chrome or Edge. No installation or AWS account is needed.
 
-[Download the film](demo/BreathIN-Short-Film.mp4) · [Open the Comic Edition file](dist/BreathIN-Comic.html) · [AWS test and demo notes](DEMO.md)
+![BreathIN suggests a 5 PM walk instead of 6 PM using sample data](demo/Planner.png)
 
-## Try it
+## Plan tomorrow
 
-Download the [standalone HTML](dist/BreathIN-Comic.html) using **Download raw file** and open it in a modern browser. The Go planner runs locally through WebAssembly. The sample works offline. For tomorrow’s forecast, select a city and click **Load tomorrow’s forecast**. Check for **Forecast loaded** before using the results.
+1. Select your city and click **Check tomorrow’s air**. Wait for **Forecast loaded**. Sample data is fictional.
+2. Enter your activity, usual start time, duration and how far you can shift it.
+3. Read the suggested time. Save it to your calendar if it works for you.
 
-In the fictional example, moving practice from 6 PM to 5 PM lowers the daily estimate by 14.1%. Lock practice and the planner suggests a later commute instead.
+Adding more activities lets you keep fixed commitments. By default, BreathIN suggests just one change. Select **Allow more than one activity to move** to consider other options.
 
 ## Run from source
 
@@ -30,5 +32,7 @@ Visit http://localhost:8080. To rebuild the standalone app, run `sh build.sh` wi
 The Go solver uses dynamic programming to minimize concentration multiplied by time outdoors. It preserves duration, order and locks. Ties favor fewer moves and smaller shifts.
 
 [Open-Meteo and CAMS](https://open-meteo.com/en/docs/air-quality-api) supply regional forecasts. They cannot resolve individual streets or measure your personal inhaled dose. Activity names stay in browser storage.
+
+[AWS test and earlier demo film](DEMO.md)
 
 Built by Riya Chaurasia for Winter Hacks 2026. I used ChatGPT and OpenAI Codex for planning, code, testing, documentation and the animated demo. [Go license](GO-LICENSE).
